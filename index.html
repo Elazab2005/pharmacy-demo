@@ -15,8 +15,8 @@
 <script>
   var PHARMACY = {
     name: "صيدلية أحمد عبد المجيد",     // اسم الصيدلية زي ما هيظهر في الصفحة
-    whatsapp: "201000000000",          // رقم الواتساب بالكود الدولي، أرقام بس بدون + وبدون مسافات
-    phone: "01X XXXX XXXX",            // الرقم اللي بيتعرض على الشاشة (نموذج)
+    whatsapp: "201201112031",          // رقم الواتساب بالكود الدولي، أرقام بس بدون + وبدون مسافات
+    phone: "01201112031",              // الرقم اللي بيتعرض على الشاشة
     address: "شارع الأربعين، بجوار مطحن بن الحويطي، جسر السويس، القاهرة",
     area: "جسر السويس"                 // المدينة اللي بتظهر تحت الاسم
   };
@@ -242,6 +242,8 @@ button,input,textarea{font:inherit;color:inherit}
 .hours__row dt{color:var(--ink-2);font-weight:600}
 .hours__row dd{color:var(--muted);font-variant-numeric:tabular-nums;text-align:left}
 .hours__row dd b{color:var(--brand-700)}
+.hours24{margin:2px 0 18px;font-size:15px;line-height:1.6;color:var(--muted)}
+.hours24 b{color:var(--brand-700);font-weight:800}
 .addr{display:flex;gap:12px;align-items:flex-start}
 .addr svg{width:20px;height:20px;flex:none;color:var(--brand);margin-top:5px}
 .addr p{font-size:14.5px;line-height:1.75;color:var(--ink-2)}
@@ -414,7 +416,7 @@ button,input,textarea{font:inherit;color:inherit}
   <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__txt">
-        <span class="eyebrow"><i class="dot" aria-hidden="true"></i> مفتوح دلوقتي لحد 12 بالليل</span>
+        <span class="eyebrow"><i class="dot" aria-hidden="true"></i> مفتوح 24 ساعة</span>
         <h1><span data-cfg="name"></span></h1>
         <p class="hero__lead">بنجهّز طلبك ونوصّله لحد باب البيت، ومعاه استشارة صيدلي قبل ما تشتري.</p>
         <div class="hero__cta">
@@ -592,7 +594,7 @@ button,input,textarea{font:inherit;color:inherit}
           </span>
           <div>
             <h3>متوفرين طول اليوم</h3>
-            <p>من 9 الصبح لحد 12 بالليل، طول أيام الأسبوع.</p>
+            <p>فاتحين 24 ساعة، طول أيام الأسبوع.</p>
           </div>
         </div>
       </div>
@@ -651,11 +653,7 @@ button,input,textarea{font:inherit;color:inherit}
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.2V12l3.2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             مواعيد العمل
           </h3>
-          <dl class="hours">
-            <div class="hours__row"><dt>السبت – الخميس</dt><dd>من 9 الصبح لـ 12 بالليل</dd></div>
-            <div class="hours__row"><dt>الجمعة</dt><dd>من 2 العصر لـ 12 بالليل</dd></div>
-            <div class="hours__row"><dt>الأعياد والعطلات</dt><dd>بنعلنها على واتساب</dd></div>
-          </dl>
+          <p class="hours24"><b>مفتوح 24 ساعة</b> طول أيام الأسبوع.</p>
           <div class="contact-lines">
             <a class="contact-line" href="#order" data-wa-link target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.77 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.89-7.02zm-7.01 15.24h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42-.14-.01-.31-.01-.48-.01-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.02 2.6.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
