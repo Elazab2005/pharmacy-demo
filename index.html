@@ -107,6 +107,15 @@ button,input,textarea{font:inherit;color:inherit}
   border-bottom:1px solid var(--line);
 }
 .hdr__in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:70px}
+.hdr__actions{display:flex;align-items:center;gap:8px;flex:none}
+.lang{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:40px;height:38px;padding:0 10px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  font-size:12.5px;font-weight:700;line-height:1;
+  transition:background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+.lang:hover{background:var(--brand-50);border-color:var(--brand-100);color:var(--brand-700)}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
 .brand__mark{
   width:42px;height:42px;flex:none;border-radius:13px;
@@ -122,12 +131,12 @@ button,input,textarea{font:inherit;color:inherit}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .hdr .btn--wa span{display:none}
-@media (max-width:429px){
+@media (max-width:719px){
   .hdr .btn--wa{background:var(--brand);border-color:transparent;color:#fff;padding:12px;width:46px;height:46px;box-shadow:0 10px 22px -12px rgba(15,138,111,.95)}
   .hdr .btn--wa:hover{background:var(--brand-700)}
   .hdr .btn--wa svg{width:22px;height:22px}
 }
-@media (min-width:430px){ .hdr .btn--wa span{display:inline} }
+@media (min-width:720px){ .hdr .btn--wa span{display:inline} }
 
 /* ---------- الهيرو ---------- */
 .hero{position:relative;padding:clamp(28px,6vw,64px) 0 clamp(40px,7vw,80px);overflow:hidden}
@@ -330,6 +339,14 @@ button,input,textarea{font:inherit;color:inherit}
   background:var(--brand-50);color:var(--brand-700);
 }
 .chip__ico svg{width:16px;height:16px}
+@media (max-width:719px){
+  .hdr__in{height:auto;min-height:70px;padding-top:9px;padding-bottom:9px}
+  .brand__name{font-size:15px;line-height:1.25;white-space:normal;overflow:visible;text-overflow:clip}
+  .brand__mark{width:38px;height:38px;border-radius:12px}
+  .lang{min-width:34px;height:34px;padding:0 8px;font-size:11.5px}
+  .hdr .btn--wa{width:44px;height:44px;padding:11px}
+  .hdr .btn--wa svg{width:22px;height:22px}
+}
 .chip--a{top:7%;right:-1%}
 .chip--b{bottom:10%;left:-2%}
 @media (max-width:560px){
@@ -381,10 +398,13 @@ button,input,textarea{font:inherit;color:inherit}
         <small class="brand__sub" data-cfg="area"></small>
       </span>
     </a>
-    <a class="btn btn--wa" href="#order" data-wa-link>
+    <div class="hdr__actions">
+      <a class="lang" href="en.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="btn btn--wa" href="#order" data-wa-link>
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.77 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.89-7.02zm-7.01 15.24h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42-.14-.01-.31-.01-.48-.01-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.02 2.6.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
       <span>اطلب على واتساب</span>
-    </a>
+      </a>
+    </div>
   </div>
 </header>
 
