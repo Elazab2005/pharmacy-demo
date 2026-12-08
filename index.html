@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f8a6f">
+<title>صيدلية أحمد عبد المجيد</title>
+<meta name="description" content="نموذج صفحة هبوط لصيدلية — عرض تصميم">
+
+<!-- ============================================================
+     إعدادات سريعة — غيّر من هنا وبس
+     كل حاجة في الصفحة بتتاخد من البلوك ده (الاسم، رقم الواتساب،
+     رقم التليفون، العنوان). متعدّلش أي حاجة تانية.
+     ============================================================ -->
+<script>
+  var PHARMACY = {
+    name: "صيدلية أحمد عبد المجيد",     // اسم الصيدلية زي ما هيظهر في الصفحة
+    whatsapp: "201000000000",          // رقم الواتساب بالكود الدولي، أرقام بس بدون + وبدون مسافات
+    phone: "01X XXXX XXXX",            // الرقم اللي بيتعرض على الشاشة (نموذج)
+    address: "شارع الجمهورية، بجوار مسجد النور، الزقازيق، الشرقية",
+    area: "الزقازيق"                   // المدينة اللي بتظهر تحت الاسم
+  };
+</script>
+
+<style>
+:root{
+  --brand:#0f8a6f;
+  --brand-700:#0a6b56;
+  --brand-900:#064c3e;
+  --brand-50:#e9f7f2;
+  --brand-100:#d3efe6;
+  --ink:#0d2925;
+  --ink-2:#274540;
+  --muted:#5d7773;
+  --line:#dfece8;
+  --amber:#f2a13a;
+  --amber-50:#fdf3e4;
+  --paper:#ffffff;
+  --bg:#f6fbf9;
+  --font:"Segoe UI","Noto Sans Arabic","Dubai","Geeza Pro",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  --r:20px;
+  --r-sm:14px;
+  --sh:0 12px 28px -16px rgba(13,41,37,.28);
+  --sh-lg:0 30px 60px -30px rgba(13,41,37,.35);
+  --wrap:1120px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.75;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px}
+
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 20px}
+
+/* ---------- عناصر مشتركة ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 22px;border-radius:999px;border:1px solid transparent;
+  font-weight:700;font-size:16px;line-height:1.2;cursor:pointer;
+  transition:transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+  white-space:nowrap;
+}
+.btn svg{width:20px;height:20px;flex:none}
+.btn--primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px -12px rgba(15,138,111,.9)}
+.btn--primary:hover{background:var(--brand-700);transform:translateY(-1px)}
+.btn--ghost{background:#fff;color:var(--brand-700);border-color:var(--line);box-shadow:var(--sh)}
+.btn--ghost:hover{border-color:var(--brand-100);transform:translateY(-1px)}
+.btn--wa{background:#fff;color:var(--brand-700);border-color:var(--brand-100);font-size:15px;padding:11px 16px}
+.btn--wa:hover{background:var(--brand-50)}
+.btn--lg{padding:17px 28px;font-size:17px}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13.5px;font-weight:700;color:var(--brand-700);
+  background:var(--brand-50);border:1px solid var(--brand-100);
+  padding:6px 14px;border-radius:999px;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:#1fb98a;box-shadow:0 0 0 4px rgba(31,185,138,.16)}
+
+.sec{padding:clamp(46px,9vw,92px) 0}
+.sec__head{max-width:640px;margin-bottom:clamp(26px,4vw,42px)}
+.sec__head h2{
+  font-size:clamp(24px,5.2vw,36px);line-height:1.35;font-weight:800;letter-spacing:0;
+  margin-bottom:10px;
+}
+.sec__head p{color:var(--muted);font-size:clamp(14.5px,3.6vw,16.5px)}
+.sec--tint{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* ---------- الهيدر ---------- */
+.hdr{
+  position:sticky;top:0;z-index:40;
+  background:rgba(255,255,255,.9);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.hdr__in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:70px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand__mark{
+  width:42px;height:42px;flex:none;border-radius:13px;
+  background:linear-gradient(150deg,var(--brand),var(--brand-900));
+  display:grid;place-items:center;
+  box-shadow:0 8px 18px -10px rgba(10,107,86,.95);
+}
+.brand__mark svg{width:22px;height:22px}
+.brand__txt{min-width:0}
+.brand__name{
+  display:block;font-weight:800;font-size:17.5px;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.brand__sub{display:block;font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:1px}
+.hdr .btn--wa span{display:none}
+@media (max-width:429px){
+  .hdr .btn--wa{background:var(--brand);border-color:transparent;color:#fff;padding:12px;width:46px;height:46px;box-shadow:0 10px 22px -12px rgba(15,138,111,.95)}
+  .hdr .btn--wa:hover{background:var(--brand-700)}
+  .hdr .btn--wa svg{width:22px;height:22px}
+}
+@media (min-width:430px){ .hdr .btn--wa span{display:inline} }
+
+/* ---------- الهيرو ---------- */
+.hero{position:relative;padding:clamp(28px,6vw,64px) 0 clamp(40px,7vw,80px);overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(70% 55% at 85% -5%, rgba(15,138,111,.14), transparent 70%),
+    radial-gradient(55% 50% at 5% 15%, rgba(242,161,58,.12), transparent 70%);
+}
+.hero__grid{position:relative;z-index:1;display:grid;gap:clamp(26px,5vw,52px);align-items:center}
+.hero h1{
+  font-size:clamp(32px,9vw,58px);line-height:1.22;font-weight:800;letter-spacing:-.2px;
+  margin:16px 0 0;
+}
+.hero h1 .accent{color:var(--brand)}
+.hero__lead{
+  margin-top:14px;font-size:clamp(15.5px,4.2vw,19px);color:var(--ink-2);
+  max-width:34ch;
+}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero__micro{
+  display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:24px;
+  font-size:13.5px;color:var(--muted);
+}
+.hero__micro li{display:flex;align-items:center;gap:7px}
+.hero__micro svg{width:17px;height:17px;flex:none;color:var(--brand)}
+.hero__art{position:relative}
+.hero__art svg{width:100%;height:auto}
+
+/* ---------- الأقسام ---------- */
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cat{
+  display:flex;flex-direction:column;gap:10px;
+  padding:18px 16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:0 2px 0 rgba(13,41,37,.02);
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.cat:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--brand-100)}
+.cat__ico{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:var(--brand-50);color:var(--brand-700);
+}
+.cat__ico svg{width:24px;height:24px}
+.cat h3{font-size:15.5px;font-weight:700;line-height:1.4}
+.cat p{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:-4px}
+.cat--alt .cat__ico{background:var(--amber-50);color:#b8721c}
+
+/* ---------- ليه تختارنا ---------- */
+.why{display:grid;gap:12px}
+.why__item{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:18px;background:#fff;border:1px solid var(--line);border-radius:var(--r);
+}
+.why__ico{
+  width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-50);color:var(--brand-700);
+}
+.why__ico svg{width:22px;height:22px}
+.why__item h3{font-size:15.5px;font-weight:700;margin-bottom:2px}
+.why__item p{font-size:13.5px;color:var(--muted);line-height:1.65}
+
+/* ---------- العروض ---------- */
+.offers{display:grid;gap:14px}
+.offer{
+  position:relative;padding:22px 20px;border-radius:var(--r);
+  background:#fff;border:1px solid var(--line);
+  display:flex;flex-direction:column;gap:8px;
+}
+.offer--hi{
+  background:linear-gradient(165deg,#fff,var(--brand-50));
+  border-color:var(--brand-100);
+}
+.offer__tag{
+  position:absolute;top:14px;left:14px;
+  font-size:11px;font-weight:700;color:#8a5a12;background:var(--amber-50);
+  border:1px solid #f6dfbc;border-radius:999px;padding:2px 9px;
+}
+.offer h3{font-size:17px;font-weight:800;line-height:1.45;padding-left:52px}
+.offer p{font-size:13.5px;color:var(--muted);line-height:1.65}
+.offer__price{
+  margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);
+  font-size:13px;color:var(--brand-700);font-weight:700;
+  display:flex;align-items:center;gap:7px;
+}
+.offer__price svg{width:16px;height:16px}
+.note-line{
+  margin-top:16px;font-size:12.5px;color:var(--muted);
+  display:flex;gap:8px;align-items:flex-start;
+}
+.note-line svg{width:16px;height:16px;flex:none;margin-top:4px;color:var(--amber)}
+
+/* ---------- المواعيد والعنوان ---------- */
+.visit{display:grid;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 20px}
+.card h3{font-size:16.5px;font-weight:800;display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.card h3 svg{width:20px;height:20px;color:var(--brand)}
+.hours{display:grid;gap:2px}
+.hours__row{
+  display:flex;justify-content:space-between;gap:12px;
+  padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px;
+}
+.hours__row:last-child{border-bottom:0}
+.hours__row dt{color:var(--ink-2);font-weight:600}
+.hours__row dd{color:var(--muted);font-variant-numeric:tabular-nums;text-align:left}
+.hours__row dd b{color:var(--brand-700)}
+.addr{display:flex;gap:12px;align-items:flex-start}
+.addr svg{width:20px;height:20px;flex:none;color:var(--brand);margin-top:5px}
+.addr p{font-size:14.5px;line-height:1.75;color:var(--ink-2)}
+.addr small{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.map{
+  margin-top:16px;border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--line);
+  background:#eef6f3;
+}
+.map svg{width:100%;height:auto}
+.contact-lines{margin-top:16px;display:grid;gap:10px}
+.contact-line{
+  display:flex;align-items:center;gap:10px;font-size:14px;
+  padding:11px 14px;border-radius:12px;background:var(--brand-50);
+  border:1px solid var(--brand-100);
+}
+.contact-line svg{width:18px;height:18px;flex:none;color:var(--brand-700)}
+.contact-line b{font-variant-numeric:tabular-nums}
+
+/* ---------- فورم الطلب ---------- */
+.order{
+  background:
+    radial-gradient(80% 60% at 100% 0%, rgba(15,138,111,.10), transparent 70%),
+    #fff;
+  border:1px solid var(--line);border-radius:calc(var(--r) + 6px);
+  padding:clamp(22px,5vw,40px);
+  box-shadow:var(--sh-lg);
+}
+.order__grid{display:grid;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.field input,.field textarea{
+  width:100%;padding:13px 15px;border-radius:13px;border:1px solid var(--line);
+  background:#fff;font-size:15.5px;line-height:1.5;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.field textarea{resize:vertical;min-height:96px}
+.field input:focus,.field textarea:focus{
+  outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(15,138,111,.12);
+}
+.field input::placeholder,.field textarea::placeholder{color:#9db2ae}
+.field--wide{grid-column:1 / -1}
+.form-note{
+  display:flex;gap:9px;align-items:flex-start;margin-top:16px;
+  font-size:12.5px;line-height:1.7;color:var(--muted);
+  background:var(--brand-50);border:1px solid var(--brand-100);
+  border-radius:13px;padding:12px 14px;
+}
+.form-note svg{width:17px;height:17px;flex:none;margin-top:3px;color:var(--brand-700)}
+.order__submit{margin-top:16px;width:100%;grid-column:1 / -1;justify-self:start}
+.form-fallback{
+  margin-top:12px;font-size:13px;color:var(--muted);display:none;
+}
+.form-fallback a{color:var(--brand-700);font-weight:700;text-decoration:underline}
+
+/* ---------- الفوتر ---------- */
+.ftr{background:var(--brand-900);color:#d8ece6;padding:34px 0 96px}
+.ftr__top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.ftr__brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;color:#fff}
+.ftr__brand .brand__mark{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.14);box-shadow:none}
+.ftr__brand .brand__mark svg{width:18px;height:18px}
+.ftr__links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px}
+.ftr__links a{opacity:.9}
+.ftr__links a:hover{opacity:1;text-decoration:underline}
+.ftr__disc{
+  margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);
+  font-size:12px;line-height:1.8;opacity:.75;max-width:70ch;
+}
+
+/* ---------- شريط الموبايل الثابت ---------- */
+.mbar{
+  position:fixed;inset-inline:0;bottom:0;z-index:50;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  display:flex;gap:10px;align-items:center;
+}
+.mbar .btn{flex:1}
+.mbar__call{
+  width:48px;height:48px;flex:none;border-radius:999px;display:grid;place-items:center;
+  border:1px solid var(--line);background:#fff;color:var(--brand-700);
+}
+.mbar__call svg{width:20px;height:20px}
+
+/* ---------- شرائح الهيرو ---------- */
+.chip{
+  position:absolute;display:flex;align-items:center;gap:9px;
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:10px 13px;font-size:12.5px;font-weight:700;color:var(--ink-2);
+  box-shadow:0 16px 30px -18px rgba(13,41,37,.55);
+  white-space:nowrap;
+}
+.chip__ico{
+  width:26px;height:26px;flex:none;border-radius:8px;display:grid;place-items:center;
+  background:var(--brand-50);color:var(--brand-700);
+}
+.chip__ico svg{width:16px;height:16px}
+.chip--a{top:7%;right:-1%}
+.chip--b{bottom:10%;left:-2%}
+@media (max-width:560px){
+  .chip{font-size:11px;padding:8px 10px;gap:7px;border-radius:12px}
+  .chip__ico{width:22px;height:22px;border-radius:7px}
+  .chip--a{top:3%;right:0}
+  .chip--b{bottom:7%;left:0}
+}
+
+/* ---------- تجاوب ---------- */
+@media (max-width:560px){
+  .hero__cta{flex-direction:column;align-items:stretch}
+  .hero__cta .btn{width:100%}
+}
+@media (min-width:640px){
+  .cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .offers{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .visit{grid-template-columns:1fr 1fr}
+  .order__grid{grid-template-columns:1fr 1fr}
+  .order__submit{width:auto;min-width:260px}
+}
+@media (min-width:900px){
+  .hero__grid{grid-template-columns:1.05fr .95fr}
+  .hero__art{order:-1}
+  .cats{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cat{padding:20px 16px}
+  .why{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .why__item{flex-direction:column;gap:12px}
+  .mbar{display:none}
+  .ftr{padding-bottom:34px}
+  .hdr__in{height:78px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= الهيدر ================= -->
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="#top" aria-label="الصفحة الرئيسية">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 4.5v15M4.5 12h15" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand__txt">
+        <strong class="brand__name" data-cfg="name"></strong>
+        <small class="brand__sub" data-cfg="area"></small>
+      </span>
+    </a>
+    <a class="btn btn--wa" href="#order" data-wa-link>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.77 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.89-7.02zm-7.01 15.24h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42-.14-.01-.31-.01-.48-.01-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.02 2.6.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+      <span>اطلب على واتساب</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= الهيرو ================= -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__txt">
+        <span class="eyebrow"><i class="dot" aria-hidden="true"></i> مفتوح دلوقتي لحد 12 بالليل</span>
+        <h1><span data-cfg="name"></span></h1>
+        <p class="hero__lead">بنجهّز طلبك ونوصّله لحد باب البيت، ومعاه استشارة صيدلي قبل ما تشتري.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary btn--lg" href="#order">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5.5h2.2l2.4 10.4a2 2 0 0 0 2 1.6h8.1a2 2 0 0 0 2-1.6L21 8.4H6.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.5" fill="currentColor"/><circle cx="17.5" cy="20" r="1.5" fill="currentColor"/></svg>
+            اطلب طلبك دلوقتي
+          </a>
+          <a class="btn btn--ghost btn--lg" href="#cats">شوف الأقسام</a>
+        </div>
+        <ul class="hero__micro">
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7 10.5 17 5 11.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> توصيل داخل المدينة</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7 10.5 17 5 11.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> استشارة صيدلي</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7 10.5 17 5 11.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> أسعار واضحة قبل الطلب</li>
+        </ul>
+      </div>
+
+      <div class="hero__art">
+        <svg viewBox="0 0 520 460" role="img" aria-label="شنطة أدوية عليها علامة صيدلية">
+          <defs>
+            <linearGradient id="blob" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e8f8f2"/><stop offset="1" stop-color="#cbeee1"/>
+            </linearGradient>
+            <linearGradient id="bag" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1faf6"/>
+            </linearGradient>
+            <linearGradient id="cross" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#15a486"/><stop offset="1" stop-color="#0a6b56"/>
+            </linearGradient>
+            <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+              <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#0d2925" flood-opacity="0.12"/>
+            </filter>
+          </defs>
+
+          <circle cx="268" cy="222" r="186" fill="url(#blob)"/>
+          <circle cx="268" cy="222" r="186" fill="none" stroke="#b9e5d7" stroke-width="1.5" stroke-dasharray="2 10" stroke-linecap="round"/>
+          <ellipse cx="268" cy="396" rx="132" ry="14" fill="#0d2925" opacity=".07"/>
+
+          <g filter="url(#soft)">
+            <path d="M198 156h136a34 34 0 0 1 34 34v146a34 34 0 0 1-34 34H198a34 34 0 0 1-34-34V190a34 34 0 0 1 34-34z" fill="url(#bag)"/>
+          </g>
+          <path d="M230 156v-16a36 36 0 0 1 72 0v16" fill="none" stroke="#0f8a6f" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+
+          <rect x="246" y="212" width="42" height="122" rx="15" fill="url(#cross)"/>
+          <rect x="206" y="252" width="122" height="42" rx="15" fill="url(#cross)"/>
+
+          <g transform="translate(424 336) rotate(-24)">
+            <rect x="-36" y="-14" width="72" height="28" rx="14" fill="#ffffff" stroke="#d7ece4" stroke-width="1.5"/>
+            <path d="M0-14h22a14 14 0 0 1 0 28H0z" fill="#f2a13a"/>
+            <path d="M0-14v28" stroke="#e6d3b5" stroke-width="1.5"/>
+          </g>
+          <g transform="translate(104 300) rotate(18)">
+            <rect x="-28" y="-11" width="56" height="22" rx="11" fill="#ffffff" stroke="#d7ece4" stroke-width="1.5"/>
+            <path d="M0-11h14a11 11 0 0 1 0 22H0z" fill="#8ed3c0"/>
+            <path d="M0-11v22" stroke="#d7ece4" stroke-width="1.5"/>
+          </g>
+
+          <g stroke="#f2a13a" stroke-width="4" stroke-linecap="round" opacity=".9">
+            <path d="M146 108v20M136 118h20"/>
+          </g>
+          <g stroke="#0f8a6f" stroke-width="3.5" stroke-linecap="round" opacity=".7">
+            <path d="M392 96v14M385 103h14"/>
+          </g>
+          <circle cx="120" cy="196" r="6" fill="#8ed3c0" opacity=".8"/>
+          <circle cx="418" cy="238" r="4.5" fill="#f2a13a" opacity=".7"/>
+        </svg>
+
+        <div class="chip chip--a">
+          <span class="chip__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 15.5V7h11v8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 10h3.6l3.4 4v3h-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="18" r="2" stroke="currentColor" stroke-width="1.8"/></svg>
+          </span>
+          توصيل في نفس اليوم
+        </div>
+        <div class="chip chip--b">
+          <span class="chip__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M20.5 11.5a7.5 7.5 0 0 1-10.9 6.7L4.5 19.5l1.3-5.1A7.5 7.5 0 1 1 20.5 11.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8.8v5.4M9.3 11.5h5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          بنرد على استفسارك قبل الطلب
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= الأقسام ================= -->
+  <section class="sec sec--tint" id="cats">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2>الأقسام</h2>
+        <p>كل اللي بتدوّر عليه في مكان واحد. مش لاقي صنف؟ ابعته لنا على واتساب ونجيبه لك.</p>
+      </div>
+      <div class="cats">
+        <a class="cat" href="#order">
+          <span class="cat__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="2.6" y="8.4" width="18.8" height="7.2" rx="3.6" stroke="currentColor" stroke-width="1.7"/><path d="M12 8.4v7.2" stroke="currentColor" stroke-width="1.7"/></svg>
+          </span>
+          <h3>أدوية</h3>
+          <p>روشتات ومسكنات</p>
+        </a>
+        <a class="cat cat--alt" href="#order">
+          <span class="cat__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M10 2.8h4v3h-4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.6 8.2a2 2 0 0 1 2-2h2.8a2 2 0 0 1 2 2v10.9a2.2 2.2 0 0 1-2.2 2.2h-2.4a2.2 2.2 0 0 1-2.2-2.2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.6 12.4h6.8" stroke="currentColor" stroke-width="1.7"/></svg>
+          </span>
+          <h3>فيتامينات ومكملات</h3>
+          <p>طاقة ومناعة</p>
+        </a>
+        <a class="cat" href="#order">
+          <span class="cat__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M9.2 21V9.4h5.6V21z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10.6 9.4V4.9L13.4 3.2v6.2" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.4 21h9.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <h3>مستحضرات تجميل</h3>
+          <p>ميك أب وعطور</p>
+        </a>
+        <a class="cat cat--alt" href="#order">
+          <span class="cat__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.2s6 6.1 6 10.1a6 6 0 0 1-12 0c0-4 6-10.1 6-10.1z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.4 13.6a2.6 2.6 0 0 0 2.6 2.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <h3>عناية بالبشرة</h3>
+          <p>مرطبات وواقي شمس</p>
+        </a>
+        <a class="cat" href="#order">
+          <span class="cat__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M10.2 6.4h3.6a2 2 0 0 1 2 2v10.4a2.2 2.2 0 0 1-2.2 2.2h-3.2a2.2 2.2 0 0 1-2.2-2.2V8.4a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10.2 6.4c0-1.7 1.2-2.4 1.8-3.2.6.8 1.8 1.5 1.8 3.2" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.4 11.6h7.2M8.4 16h7.2" stroke="currentColor" stroke-width="1.7"/></svg>
+          </span>
+          <h3>أمومة وطفولة</h3>
+          <p>حفاضات وألبان</p>
+        </a>
+        <a class="cat cat--alt" href="#order">
+          <span class="cat__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6.2 3.4v5.2a3.8 3.8 0 0 0 7.6 0V3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M10 12.4v3.2a4.8 4.8 0 0 0 9.6 0v-2.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="19.6" cy="10.4" r="2.2" stroke="currentColor" stroke-width="1.7"/></svg>
+          </span>
+          <h3>أدوات طبية</h3>
+          <p>أجهزة وقياسات</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ليه تختارنا ================= -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2>ليه تختارنا</h2>
+        <p>حاجات بسيطة بنعملها كل يوم، وبتفرق في الآخر.</p>
+      </div>
+      <div class="why">
+        <div class="why__item">
+          <span class="why__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 15.6V7h11v8.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 10h3.4l3.6 4v3h-2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="18" r="2" stroke="currentColor" stroke-width="1.8"/></svg>
+          </span>
+          <div>
+            <h3>توصيل سريع</h3>
+            <p>طلبك بيوصلك في نفس اليوم داخل المدينة، وبنكلمك قبل ما نطلع.</p>
+          </div>
+        </div>
+        <div class="why__item">
+          <span class="why__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M20.4 11.4a7.4 7.4 0 0 1-10.7 6.6L4.6 19.4l1.3-5A7.4 7.4 0 1 1 20.4 11.4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8.7v5.4M9.3 11.4h5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <h3>استشارة صيدلي</h3>
+            <p>صيدلي مرخّص بيرد على سؤالك عن الجرعة والاستخدام قبل ما تشتري.</p>
+          </div>
+        </div>
+        <div class="why__item">
+          <span class="why__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M20.4 12.4l-8 8a2 2 0 0 1-2.8 0L3.4 14a2 2 0 0 1-.6-1.5V4.6A1.6 1.6 0 0 1 4.4 3h7.9a2 2 0 0 1 1.5.6l6.6 6.6a2 2 0 0 1 0 2.2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.9" cy="7.9" r="1.5" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+          <div>
+            <h3>أسعار واضحة</h3>
+            <p>بنقولك السعر قبل ما نجهّز الطلب، من غير أي مفاجآت في الآخر.</p>
+          </div>
+        </div>
+        <div class="why__item">
+          <span class="why__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.2V12l3.2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <h3>متوفرين طول اليوم</h3>
+            <p>من 9 الصبح لحد 12 بالليل، طول أيام الأسبوع.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= العروض ================= -->
+  <section class="sec sec--tint">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2>العروض</h2>
+        <p>العروض اللي تحت أمثلة على شكل القسم — بنحطّ معاك عروضك الحقيقية وسعرها.</p>
+      </div>
+      <div class="offers">
+        <article class="offer">
+          <span class="offer__tag">مثال</span>
+          <h3>خصم 15% على الفيتامينات</h3>
+          <p>على أصناف مختارة من قسم الفيتامينات والمكملات، والخصم بيتحسب على الفاتورة.</p>
+          <div class="offer__price">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.4 12.4l-8 8a2 2 0 0 1-2.8 0L3.4 14a2 2 0 0 1-.6-1.5V4.6A1.6 1.6 0 0 1 4.4 3h7.9a2 2 0 0 1 1.5.6l6.6 6.6a2 2 0 0 1 0 2.2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.9" cy="7.9" r="1.5" stroke="currentColor" stroke-width="1.6"/></svg>
+            لفترة محدودة
+          </div>
+        </article>
+        <article class="offer offer--hi">
+          <span class="offer__tag">مثال</span>
+          <h3>باكدج الشتاء: فيتامين سي + زنك</h3>
+          <p>الاتنين مع بعض بسعر أقل من إنك تشتريهم كل واحد لوحده.</p>
+          <div class="offer__price">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            سعر الباكدج على واتساب
+          </div>
+        </article>
+        <article class="offer">
+          <span class="offer__tag">مثال</span>
+          <h3>توصيل مجاني فوق 300 جنيه</h3>
+          <p>لأي طلب داخل المدينة، والتوصيل بيتأكد معاك على واتساب قبل ما نطلع.</p>
+          <div class="offer__price">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7 10.5 17 5 11.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            من غير كود خصم
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= المواعيد والعنوان ================= -->
+  <section class="sec" id="visit">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2>المواعيد والعنوان</h2>
+        <p>تعالى لنا بنفسك، أو اطلب وخلّينا نوصّلك.</p>
+      </div>
+      <div class="visit">
+        <div class="card">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.2V12l3.2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            مواعيد العمل
+          </h3>
+          <dl class="hours">
+            <div class="hours__row"><dt>السبت – الخميس</dt><dd>من 9 الصبح لـ 12 بالليل</dd></div>
+            <div class="hours__row"><dt>الجمعة</dt><dd>من 2 العصر لـ 12 بالليل</dd></div>
+            <div class="hours__row"><dt>الأعياد والعطلات</dt><dd>بنعلنها على واتساب</dd></div>
+          </dl>
+          <div class="contact-lines">
+            <a class="contact-line" href="#order" data-wa-link target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.77 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.89-7.02zm-7.01 15.24h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42-.14-.01-.31-.01-.48-.01-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.02 2.6.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+              واتساب الصيدلية
+            </a>
+            <div class="contact-line">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.2 3.5h3l1.6 4-2 1.4a11 11 0 0 0 5.3 5.3l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <b data-cfg="phone"></b>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s6.6-6 6.6-11A6.6 6.6 0 0 0 5.4 10c0 5 6.6 11 6.6 11z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg>
+            العنوان
+          </h3>
+          <div class="addr">
+            <p>
+              <span data-cfg="address"></span>
+              <small>مش عارف توصل؟ كلمنا وهنوصفلك الطريق خطوة بخطوة.</small>
+            </p>
+          </div>
+          <div class="map" aria-hidden="true">
+            <svg viewBox="0 0 400 180">
+              <rect width="400" height="180" fill="#eef6f3"/>
+              <g stroke="#d3e7e0" stroke-width="10" stroke-linecap="round">
+                <path d="M-10 58h420M-10 132h420M96 -10v200M286 -10v200"/>
+              </g>
+              <path d="M-10 95h420" stroke="#f6e3c8" stroke-width="16"/>
+              <path d="M-10 95h420" stroke="#f0d3a9" stroke-width="2" stroke-dasharray="10 10"/>
+              <g stroke="#d3e7e0" stroke-width="4" stroke-linecap="round">
+                <path d="M196 20h60M196 168h60"/>
+              </g>
+              <circle cx="200" cy="95" r="26" fill="#0f8a6f" opacity=".12"/>
+              <circle cx="200" cy="95" r="15" fill="#0f8a6f"/>
+              <path d="M200 80a7 7 0 0 1 7 7c0 5-7 12-7 12s-7-7-7-12a7 7 0 0 1 7-7z" fill="#fff"/>
+              <circle cx="200" cy="87" r="2.6" fill="#0f8a6f"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= فورم الطلب ================= -->
+  <section class="sec sec--tint" id="order">
+    <div class="wrap">
+      <div class="order">
+        <div class="sec__head" style="margin-bottom:20px">
+          <h2>اطلب طلبك</h2>
+          <p>اكتب اللي محتاجه وسيب رقمك، وهنكمّل معاك على واتساب.</p>
+        </div>
+
+        <form class="order__grid" id="orderForm">
+          <div class="field">
+            <label for="f-name">الاسم</label>
+            <input id="f-name" name="name" type="text" placeholder="اكتب اسمك" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-phone">رقم الموبايل</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" required>
+          </div>
+          <div class="field field--wide">
+            <label for="f-need">محتاج إيه؟</label>
+            <textarea id="f-need" name="need" placeholder="مثال: روشتة، أو مسكن، أو فيتامين سي..." required></textarea>
+          </div>
+          <button class="btn btn--primary btn--lg order__submit" type="submit">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.77 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.89-7.02zm-7.01 15.24h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42-.14-.01-.31-.01-.48-.01-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.02 2.6.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+            ابعت الطلب على واتساب
+          </button>
+          <div class="form-note field--wide">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5M12 7.8v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>الطلب مش بيتسجّل على الموقع. لما تدوس إرسال، هيفتح واتساب ورسالة طلبك جاهزة — ابعت الرسالة وهنرد عليك من هناك.</span>
+          </div>
+          <p class="form-fallback field--wide" id="formFallback">
+            لو واتساب مفتحش لوحده، <a href="#" id="fallbackLink" target="_blank" rel="noopener">اضغط هنا لفتح الرسالة</a>.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= الفوتر ================= -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 4.5v15M4.5 12h15" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>
+        </span>
+        <span data-cfg="name"></span>
+      </div>
+      <nav class="ftr__links" aria-label="روابط الصفحة">
+        <a href="#cats">الأقسام</a>
+        <a href="#visit">المواعيد والعنوان</a>
+        <a href="#order">اطلب طلبك</a>
+      </nav>
+    </div>
+    <p class="ftr__disc">
+      الصفحة دي نموذج تجريبي (Sample) لعرض شكل الموقع، مش صيدلية حقيقية. الاسم والعنوان والمواعيد والأرقام والعروض كلها أمثلة، وأي رقم مكتوب هنا مش رقم حقيقي. مفيش أي طلبات بتتسجّل على الصفحة — الطلبات بتروح على واتساب.
+    </p>
+  </div>
+</footer>
+
+<!-- ================= شريط الموبايل ================= -->
+<div class="mbar">
+  <a class="btn btn--primary" href="#order" data-wa-link target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.77 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.89-7.02zm-7.01 15.24h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42-.14-.01-.31-.01-.48-.01-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.02 2.6.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+    اطلب على واتساب
+  </a>
+  <a class="mbar__call" href="#order" data-tel-link aria-label="اتصل بالصيدلية">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.2 3.5h3l1.6 4-2 1.4a11 11 0 0 0 5.3 5.3l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  </a>
+</div>
+
+<script>
+(function () {
+  var cfg = window.PHARMACY || {};
+
+  // 1) تعبئة الاسم والعنوان ورقم التليفون من بلوك الإعدادات
+  document.querySelectorAll('[data-cfg]').forEach(function (el) {
+    var v = cfg[el.getAttribute('data-cfg')];
+    if (v) el.textContent = v;
+  });
+  document.title = (cfg.name || '') + ' — اطلب على واتساب';
+
+  function waLink(text) {
+    return 'https://wa.me/' + String(cfg.whatsapp || '').replace(/[^\d]/g, '') +
+      '?text=' + encodeURIComponent(text);
+  }
+
+  var hello = 'السلام عليكم، عايز أستفسر عن طلب من ' + (cfg.name || '');
+
+  // 2) كل أزرار الواتساب
+  document.querySelectorAll('[data-wa-link]').forEach(function (a) {
+    a.href = waLink(hello);
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+
+  var tel = document.querySelector('[data-tel-link]');
+  if (tel) tel.href = 'tel:+' + String(cfg.whatsapp || '').replace(/[^\d]/g, '');
+
+  // 3) الفورم: بيبني رسالة ويفتح واتساب، مش بيحفظ أي حاجة
+  var form = document.getElementById('orderForm');
+  var fallback = document.getElementById('formFallback');
+  var fallbackLink = document.getElementById('fallbackLink');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+
+    var data = new FormData(form);
+    var msg = 'طلب من الموقع — ' + (cfg.name || '') + '\n' +
+      'الاسم: ' + (data.get('name') || '').trim() + '\n' +
+      'الموبايل: ' + (data.get('phone') || '').trim() + '\n' +
+      'محتاج: ' + (data.get('need') || '').trim();
+    var url = waLink(msg);
+
+    fallbackLink.href = url;
+    fallback.style.display = 'block';
+    window.open(url, '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>
